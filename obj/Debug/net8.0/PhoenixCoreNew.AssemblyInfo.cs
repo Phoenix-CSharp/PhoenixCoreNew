@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PhoenixCoreNew")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+20eb9bbe99620fe1f76c9aa3afb59742b3a33000")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+97334ac5c460df6c45c49390199e637af0964427")]
 [assembly: System.Reflection.AssemblyProductAttribute("PhoenixCoreNew")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PhoenixCoreNew")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
