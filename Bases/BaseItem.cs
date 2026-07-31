@@ -1,0 +1,63 @@
+using PhoenixCoreNew.Extensions;
+using PhoenixCoreNew.Interfaces.Items;
+using PhenixCoreNew.Abstracts.Cloning;
+using PhoenixCoreNew.Enums.Items;
+
+namespace PhoenixCoreNew.Bases;
+
+public abstract class BaseItem : ModItem
+{
+    public sealed override void SetDefaults()
+    {
+        ApplyCloning();
+        ApplyAttributes();
+        ApplyInterfaces();
+        
+    }
+
+    //<-- Первый этап -->//
+    private void ApplyCloning()
+    {
+        if (this is IClone clone)
+        {
+            Item.SetDefaults(clone.ObjectID);
+        }
+    }
+    private void ApplyAttributes()
+    {
+        if (this is not CloneItem clone) return;
+
+        var atr = clone.GetChangerAtr<Changes>();
+        if (atr == null) return;
+        if (atr.HasOption<int>(Changes.None)) return;
+
+        if (atr.HasOption<int>(Changes.All))
+        {
+            if (clone.width.HasValue) Item.width = clone.width.Value;
+            if (clone.height.HasValue) Item.height = clone.height.Value;
+            if (clone.scale.HasValue) Item.scale = clone.scale.Value;
+            if (clone.holdStyle.HasValue) Item.holdStyle = clone.holdStyle.Value;
+        }
+
+        if (atr.HasOption<int>(Changes.Drawable))
+        {
+            if (clone.width.HasValue) Item.width = clone.width.Value;
+            if (clone.height.HasValue) Item.height = clone.height.Value;
+            if (clone.scale.HasValue) Item.scale = clone.scale.Value;
+            if (clone.holdStyle.HasValue) Item.holdStyle = clone.holdStyle.Value;
+        }
+    }
+    //<-- третий этап -->//
+    private void ApplyInterfaces()
+    {
+        if (this is IDrawable drawable)
+        {
+            Item.width = drawable.Width;
+            Item.height = drawable.Height;
+            Item.scale = drawable.Scale;
+            Item.holdStyle = drawable.HoldStyle;
+        }
+    }
+
+    public virtual void AdvnancedSetDefaults() { }
+}
