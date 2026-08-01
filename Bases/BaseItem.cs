@@ -12,7 +12,7 @@ public abstract class BaseItem : ModItem
         ApplyCloning();
         ApplyAttributes();
         ApplyInterfaces();
-        
+        Advanced();
     }
 
     //<-- Первый этап -->//
@@ -23,6 +23,7 @@ public abstract class BaseItem : ModItem
             Item.SetDefaults(clone.ObjectID);
         }
     }
+    //<-- Второй этап -->//
     private void ApplyAttributes()
     {
         if (this is not CloneItem clone) return;
@@ -58,6 +59,6 @@ public abstract class BaseItem : ModItem
             Item.holdStyle = drawable.HoldStyle;
         }
     }
-
-    public virtual void AdvnancedSetDefaults() { }
+    //<-- Четвёртый этап -->//
+    public virtual void Advanced() { }
 }
