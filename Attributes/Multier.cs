@@ -9,4 +9,13 @@ public class Multier<T> : Attribute where T: Enum
     {
         Settings = new();
     }
+    public Multier(Dictionary<T, MultFloat> Settings)
+    {
+        this.Settings = Settings;
+    }
+
+    public MultFloat this[T index]
+    {
+        get => Settings[index];
+    }
 }

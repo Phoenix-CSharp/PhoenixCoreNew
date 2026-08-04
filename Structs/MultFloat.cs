@@ -5,7 +5,7 @@ namespace PhoenixCoreNew.Structs;
 public readonly struct MultFloat : IEquatable<MultFloat>, IComparable<MultFloat>, INumeric<MultFloat>, ILogical<MultFloat>, ITransform<MultFloat, float>
 {
     public static MultFloat One { get; } = new(1f);
-    public static MultFloat Zero { get; }= new(0f);
+    public static MultFloat Zero { get; } = new(0f);
     public float Value { get; } = 1f;
     public MultFloat()
     {
