@@ -1,7 +1,7 @@
 using PhoenixCoreNew.Interfaces.Items;
 using PhoenixCoreNew.Bases;
 
-namespace PhenixCoreNew.Abstracts.Cloning;
+namespace PhoenixCoreNew.Abstracts.Cloning;
 
 public abstract class CloneItem : BaseItem, IClone
 {

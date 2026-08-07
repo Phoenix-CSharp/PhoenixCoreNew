@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+<assembly><name>PhoenixCoreNew.FSharp</name></assembly>
+<members>
+<member name="M:PhoenixCoreNew.FSharp.PhoenixLib.TryGetAttribute``1(System.Type)">
+ <summary>
+ Безопасное чтение атрибута с типа. Возвращает null для C#, если атрибут не найден.
+ </summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.PhoenixLib.HasFlag``1(``0,``0)">
+ <summary>
+ Безопасная проверка наличия битового флага у любого Enum без Unsafe.As.
+ </summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.PhoenixLib.GetActiveFlags``1(``0)">
+ <summary>
+ Извлечение активных битов из enum-маски в виде массива uint64 для C#.
+ </summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.PhoenixLib.CheckAttributeFlag``1(System.Type,System.String,``0)">
+ <summary>
+ Проверяет, содержит ли Generic-атрибут (например Changer&lt;T&gt;) на указанном типе заданный Enum-флаг.
+ </summary>
+</member>
+<member name="T:PhoenixCoreNew.FSharp.PhoenixLib">
+ <summary>
+ Единая точка входа в F#-библиотеку (API Facade).
+ Предоставляет C#-приложению безопасные методы работы с атрибутами и битовыми флагами.
+ </summary>
+</member>
+<member name="T:PhoenixCoreNew.FSharp.Types.Result`1">
+<summary>
+ Результат выполнения операций
+</summary>
+</member>
+<member name="T:PhoenixCoreNew.FSharp.Types.LibError">
+<summary>
+ Перечень всех ошибок, которые необходимо отлавливать
+</summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.Logic.BitmaskProcessor.extractActiveBits``1(``0)">
+<summary>
+ Разложение маски на список поднятых бит
+</summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.Logic.BitmaskProcessor.hasFlag``1(``0,``0)">
+<summary>
+ Универсальная проверка вхождения флага в битовую маску
+</summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.Logic.BitmaskProcessor.enumToUInt64``1(``0)">
+<summary>
+ Приведение Enum к uint64 без использования Unsafe.As
+</summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.Reflection.AttributeReader.checkAttributeOption``1(System.Object,System.String,``0)">
+<summary>
+ Безопасная проверка: содержат ли параметры атрибута указанный enum-флаг
+</summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.Reflection.AttributeReader.findGenericAttribute(System.Type,System.String)">
+<summary>
+ Поиск Generic-атрибута по имени класса атрибута
+</summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.Reflection.AttributeReader.getPropertyValue(System.Object,System.String)">
+<summary>
+ Считывание значения публичного свойства/поля из любого экземпляра атрибута по имени
+</summary>
+</member>
+<member name="M:PhoenixCoreNew.FSharp.Reflection.AttributeReader.tryGetAttribute``1(System.Type)">
+<summary>
+ Извлечение любого атрибута по его обобщенному типу
+</summary>
+</member>
+</members>
+</doc>

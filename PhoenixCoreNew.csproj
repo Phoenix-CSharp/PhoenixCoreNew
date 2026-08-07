@@ -5,12 +5,15 @@
 
 	<!-- General -->
 	<PropertyGroup>
-		
-	</PropertyGroup>
 
+	</PropertyGroup>
+	
 	<!-- References -->
 	<ItemGroup>
-	  <Folder Include="Abstract class\" />
+	  	<Reference Include="PhoenixCoreNew.FSharp">
+      		<HintPath>.Lib\PhoenixCoreNew.FSharp.dll</HintPath>
+      		<Private>True</Private> 
+    	</Reference>
 	</ItemGroup>
 
 </Project>

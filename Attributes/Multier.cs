@@ -1,6 +1,6 @@
 using PhoenixCoreNew.Structs;
 
-namespace PheonixCoreNew.Attributes;
+namespace PhoenixCoreNew.Attributes;
 
 public class Multier<T> : Attribute where T: Enum
 {
