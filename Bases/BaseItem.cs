@@ -5,8 +5,14 @@ using PhoenixCoreNew.Enums.Items;
 
 namespace PhoenixCoreNew.Bases;
 
+/// <summary>
+/// Базовый абтрактный класс для реализации предмета путём композиции
+/// </summary>
 public abstract class BaseItem : ModItem
 {
+    /// <summary>
+    /// Запечатанный метод
+    /// </summary>
     public sealed override void SetDefaults()
     {
         ApplyCloning();
@@ -60,5 +66,9 @@ public abstract class BaseItem : ModItem
         }
     }
     //<-- Четвёртый этап -->//
+    /// <summary>
+    /// Метод для расширенной настройки<br/>
+    /// Только для продвинутых пользователей!
+    /// </summary>
     public virtual void Advanced() { }
 }
