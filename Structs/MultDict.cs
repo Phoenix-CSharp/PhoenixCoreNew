@@ -3,20 +3,20 @@ using PhoenixCoreNew.Interfaces.Structs;
 namespace PhoenixCoreNew.Structs;
 
 /// <summary>
-/// Словарь работающий по битовому Enum<br/>
-/// Где каждому биту(ключу) соответствует значение указанного типа 
+/// Специализированная структура-словарь для быстрого доступа по битовым флагам перечисления <typeparamref name="EType"/>,
+/// связывающая каждый ключ с соответствующим значением модификатора <see cref="MultFloat"/>.
 /// </summary>
-/// <typeparam name="E">Битовый Enum</typeparam>
-public readonly struct MultDict<E> : IIndexable<MultDict<E>, E, MultFloat> where E : Enum
+/// <typeparam name="EType">Тип перечисления (<see cref="Enum"/>), используемый в качестве ключей словаря.</typeparam>
+public readonly struct MultDict<EType> : IIndexable<MultDict<EType>, EType, MultFloat> where EType : Enum
 {
-    private readonly Dictionary<E, MultFloat> _Dict;
+    private readonly Dictionary<EType, MultFloat> _Dict;
 
     /// <summary>
-    /// Индексатор
+    /// Получает или задает значение модификатора <see cref="MultFloat"/>, сопоставленное с указанным флагом перечисления.
     /// </summary>
-    /// <param name="index">Бит/флаг Enum</param>
-    /// <returns>Соответствующее значение</returns>
-    public MultFloat this[E index]
+    /// <param name="index">Флаг или значение перечисления <typeparamref name="EType"/>, выступающее в роли ключа индексации.</param>
+    /// <returns>Экземпляр <see cref="MultFloat"/>, сопоставленный с переданным флагом.</returns>
+    public MultFloat this[EType index]
     {
         get => _Dict[index];
         set => _Dict[index] = value;
