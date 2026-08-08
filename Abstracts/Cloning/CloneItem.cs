@@ -6,7 +6,7 @@ namespace PhoenixCoreNew.Abstracts.Cloning;
 /// <summary>
 /// Класс предназначеный для клонирования
 /// </summary>
-public abstract class CloneItem : BaseItem, IClone
+public abstract class CloneItem : BaseItem, IClone<CloneItem>
 {
     /// <summary>
     /// ID объекта для клонирования

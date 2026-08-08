@@ -13,48 +13,22 @@ public abstract class BaseItem : ModItem
     /// <summary>
     /// Запечатанный метод
     /// </summary>
-    public sealed override void SetDefaults()
+    public override void SetDefaults()
     {
-        ApplyCloning();
-        ApplyAttributes();
+        InitCRPT();
+        InitStandart();
+    }
+    private void InitStandart()
+    {
         ApplyInterfaces();
         Advanced();
     }
-
-    //<-- Первый этап -->//
-    private void ApplyCloning()
-    {
-        if (this is IClone clone)
-        {
-            Item.SetDefaults(clone.ObjectID);
-        }
-    }
-    //<-- Второй этап -->//
-    private void ApplyAttributes()
-    {
-        if (this is not CloneItem clone) return;
-
-        var atr = clone.GetChangerAtr<Changes>();
-        if (atr == null) return;
-        if (atr.HasOption<int>(Changes.None)) return;
-
-        if (atr.HasOption<int>(Changes.All))
-        {
-            if (clone.width.HasValue) Item.width = clone.width.Value;
-            if (clone.height.HasValue) Item.height = clone.height.Value;
-            if (clone.scale.HasValue) Item.scale = clone.scale.Value;
-            if (clone.holdStyle.HasValue) Item.holdStyle = clone.holdStyle.Value;
-        }
-
-        if (atr.HasOption<int>(Changes.Drawable))
-        {
-            if (clone.width.HasValue) Item.width = clone.width.Value;
-            if (clone.height.HasValue) Item.height = clone.height.Value;
-            if (clone.scale.HasValue) Item.scale = clone.scale.Value;
-            if (clone.holdStyle.HasValue) Item.holdStyle = clone.holdStyle.Value;
-        }
-    }
-    //<-- третий этап -->//
+    /// <summary>
+    /// Хук-метод для расширения возможности класса путём добавления новых путей реализации предмета<br/>
+    /// Не реализовывать!
+    /// </summary>
+    protected virtual void InitCRPT() { }
+    
     private void ApplyInterfaces()
     {
         if (this is IDrawable drawable)
@@ -71,4 +45,12 @@ public abstract class BaseItem : ModItem
     /// Только для продвинутых пользователей!
     /// </summary>
     public virtual void Advanced() { }
+}
+/// <summary>
+/// CRPT расширенный класс
+/// </summary>
+/// <typeparam name="T">Конечный экземпляр реализации</typeparam>
+public abstract class BaseItem<T> : BaseItem where T : BaseItem<T>
+{
+    
 }
